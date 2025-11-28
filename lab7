@@ -1,0 +1,57 @@
+#include <iostream>
+#include <algorithm>
+
+using namespace std;
+
+int main()
+{
+    int n1, n2;
+    int i, j;
+    bool is_prime;
+
+    setlocale(LC_ALL, "ukr");
+
+    cout << "Введiть початкове цiле число N1: ";
+    if (!(cin >> n1)) {
+        cout << "Помилка введення N1." << endl;
+        return 1;
+    }
+
+    cout << "Введiть кiнцеве ціле число N2: ";
+    if (!(cin >> n2)) {
+        cout << "Помилка введення N2." << endl;
+        return 1;
+    }
+
+    if (n1 > n2) {
+        cout << "Помилка: Початкове число (N1) має бути меншим або дорiвнювати кiнцевому (N2)." << endl;
+        return 1;
+    }
+
+    cout << "\nПростi числа в дiапазонi від " << n1 << " до " << n2 << " включно:\n";
+
+    int start_i = (n1 < 2) ? 2 : n1;
+
+    for (i = start_i; i <= n2; i++)
+    {
+        is_prime = true;
+
+        for (j = 2; j < i; j++)
+        {
+            if (i % j == 0)
+            {
+                is_prime = false;
+                break;
+            }
+        }
+
+        if (is_prime == true)
+        {
+            cout << i << " ";
+        }
+    }
+
+    cout << "\n\nПошук завершено.\n";
+
+    return 0;
+}
